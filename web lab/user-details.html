@@ -1,0 +1,90 @@
+<!-- userdetails.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Details - Heritage Hub</title>
+  </head>
+  <body>
+    <div class="userdetails">
+      <!-- Navigation Bar -->
+      <nav class="navbar">
+        <a href="index.html" class="logo">Heritage Hub</a>
+        <div class="nav-links">
+          <a href="login.html" onclick="logout()">Logout</a>
+        </div>
+      </nav>
+
+      <!-- User Details -->
+      <div class="details-container">
+        <h2>Your Details</h2>
+        <div id="user-details"></div>
+      </div>
+
+      <script>
+        // Function to logout the user by removing the userId from localStorage
+        function logout() {
+          localStorage.removeItem("userId");
+        }
+
+        async function fetchUserDetails() {
+          const userId = localStorage.getItem("userId");
+
+          if (!userId) {
+            alert("User not found.");
+            window.location.href = "login.html"; // Redirect to login if no userId
+            return;
+          }
+
+          const response = await fetch(`http://localhost:3000/user-details/${userId}`);
+
+          if (response.ok) {
+            const user = await response.json();
+
+            // Display user details in a formatted way
+            const userDetailsContainer = document.getElementById("user-details");
+            userDetailsContainer.innerHTML = `
+              <p><strong>First Name:</strong> ${user.firstName}</p>
+              <p><strong>Last Name:</strong> ${user.lastName}</p>
+              <p><strong>Email:</strong> ${user.email}</p>
+              <p><strong>Nationality:</strong> ${user.nationality}</p>
+              <p><strong>Mobile Number:</strong> ${user.mobile}</p>
+              <p><strong>Date of Birth:</strong> ${new Date(user.dob).toLocaleDateString()}</p>
+              ${
+                user.nationality === "India"
+                  ? `
+                    <p><strong>Aadhaar Number:</strong> ${user.aadhaar || "N/A"}</p>
+                    <p><strong>PAN Number:</strong> ${user.pan || "N/A"}</p>
+                    <p><strong>Aadhaar Card Image:</strong> ${
+                      user.aadhaarImage
+                        ? `<a href="http://localhost:3000/${user.aadhaarImage}" target="_blank">View Image</a>`
+                        : "Not Uploaded"
+                    }</p>
+                    <p><strong>PAN Card Image:</strong> ${
+                      user.panImage
+                        ? `<a href="http://localhost:3000/${user.panImage}" target="_blank">View Image</a>`
+                        : "Not Uploaded"
+                    }</p>
+                  `
+                  : `
+                    <p><strong>Passport Number:</strong> ${user.passport || "N/A"}</p>
+                    <p><strong>Passport Image:</strong> ${
+                      user.passportImage
+                        ? `<a href="http://localhost:3000/${user.passportImage}" target="_blank">View Image</a>`
+                        : "Not Uploaded"
+                    }</p>
+                  `
+              }
+            `;
+          } else {
+            alert("Failed to fetch user details.");
+          }
+        }
+
+        // Fetch and display user details when the page loads
+        fetchUserDetails();
+      </script>
+    </div>
+  </body>
+</html>
