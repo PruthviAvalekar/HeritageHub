@@ -31,7 +31,7 @@ const upload = multer({ storage: storage });
 // Connect to MongoDB
 mongoose
   .connect(
-    "mongodb+srv://pruthviavalekar:pruthvi@cluster0.bisvo.mongodb.net/heritagehub?retryWrites=true&w=majority"
+    "mongodb+srv://yourusernameandpasswordi@cluster0.bisvo.mongodb.net/heritagehub?retryWrites=true&w=majority"
   )
   .then(() => console.log("Connected to MongoDB Atlas"))
   .catch((err) => console.error("MongoDB connection error:", err));
